@@ -1,0 +1,77 @@
+expose:
+
+  # TLS & Certificate Info
+  tls:
+    enabled: true
+    certSource: secret
+    secret:
+      secretName: "harbor-tls"
+      notarySecretName: "harbor-tls"
+
+  # --- NodePort Option --- (comment if using Ingress)
+  type: nodePort
+  nodePort:
+    name: harbor
+    ports:
+      http:
+        port: 80
+        nodePort: 30002
+      https:
+        port: 443
+        nodePort: 30003
+      notary:
+        port: 4443
+        nodePort: 30005
+          #externalURL: https://69.167.148.64:30003  
+
+# ROOT LEVEL (0 spaces of indentation):          
+externalURL: https://core.harbor.domain:30003  
+
+
+
+  # --- Ingress Option (uncomment if using ingress) ---
+  #
+  # type: ingress
+  # ingress:
+  #   hosts:
+  #     core: harbor.yourdomain.com
+  #     notary: notary.yourdomain.com
+  #   annotations:
+  #     kubernetes.io/ingress.class: nginx
+  #     nginx.org/client-max-body-size: "0"
+  # externalURL: https://harbor.yourdomain.com
+
+
+
+  # Harbor persistence configuration
+
+persistence:
+  enabled: true
+  resourcePolicy: "keep"
+  persistentVolumeClaim:
+    registry:
+      existingClaim: ""
+      subPath: ""
+      size: 100Gi     # Adjust registry DB size as required
+
+      # --- ReadWriteOnce Option (comment if using RWM) ---
+      storageClass: "general"
+      accessMode: ReadWriteOnce
+
+      # --- ReadWriteMany Option (uncomment if using RWM) ---
+      # storageClass: "cephfs"
+      # accessMode: ReadWriteMany
+
+    jobservice:
+      jobLog:
+        existingClaim: ""
+        subPath: ""
+        size: 1Gi
+
+        # --- ReadWriteOnce Option (comment if using RWM) ---
+        storageClass: "general"
+        accessMode: ReadWriteOnce
+
+        # --- ReadWriteMany Option (uncomment if using RWM) ---
+        # storageClass: "cephfs"
+        # accessMode: ReadWriteMany
