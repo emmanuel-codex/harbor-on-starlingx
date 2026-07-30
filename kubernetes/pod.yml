@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: harbor-test-pod
+  namespace: harbor
+  labels:
+    app: harbor-test
+spec:
+  imagePullSecrets:
+    - name: harbor-pull-secret
+  containers:
+  - name: alpine-container
+    image: core.harbor.domain:30003/library/alpine:latest
+    imagePullPolicy: Always
+    # Overrides default command so the container stays active
+    command: ["sh", "-c", "echo 'Successfully pulled and running from Harbor!' && sleep 3600"]
+  restartPolicy: Always
