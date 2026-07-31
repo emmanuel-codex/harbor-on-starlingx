@@ -1,5 +1,7 @@
 ## Use Harbor Registry in Kubernetes deployments
 
+Assumes Harbor registry DNS name as core.harbor.domain. Modify as needed. 
+
 Create secret for Harbor Registry 
 ```
 kubectl create secret docker-registry harbor-pull-secret \
